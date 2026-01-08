@@ -1,30 +1,25 @@
 <script setup lang="ts">
-import HelloWorld from './components/HelloWorld.vue'
+import { ref } from 'vue'
+
+const result = ref('')
+
+const checkHealth = async () => {
+  result.value = 'calling...'
+  try {
+    const res = await fetch('/api/health')
+    result.value = await res.text()
+  } catch (e) {
+    result.value = 'failed'
+  }
+}
 </script>
 
 <template>
-  <div>
-    <a href="https://vite.dev" target="_blank">
-      <img src="/vite.svg" class="logo" alt="Vite logo" />
-    </a>
-    <a href="https://vuejs.org/" target="_blank">
-      <img src="./assets/vue.svg" class="logo vue" alt="Vue logo" />
-    </a>
-  </div>
-  <HelloWorld msg="Vite + Vue" />
-</template>
+  <div style="padding: 40px">
+    <h1>Blog Assistant</h1>
 
-<style scoped>
-.logo {
-  height: 6em;
-  padding: 1.5em;
-  will-change: filter;
-  transition: filter 300ms;
-}
-.logo:hover {
-  filter: drop-shadow(0 0 2em #646cffaa);
-}
-.logo.vue:hover {
-  filter: drop-shadow(0 0 2em #42b883aa);
-}
-</style>
+    <button @click="checkHealth">API 연결 확인</button>
+
+    <p style="margin-top: 12px">결과: {{ result }}</p>
+  </div>
+</template>

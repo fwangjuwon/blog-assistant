@@ -10,4 +10,9 @@ public class HealthController {
     public String health() {
         return "ok";
     }
+
+    @GetMapping("/api/health")
+    public String apiHealth() {
+        return "ok";
+    }
 }
