@@ -76,7 +76,9 @@ const generate = async () => {
     <div>{{ title }}</div>
 
     <h3 style="margin-top: 12px">Plain Text</h3>
-    <pre style="background: #f6f6f6; padding: 12px; white-space: pre-wrap">{{ plainText }}</pre>
+   <pre style="background:#222; padding:12px; white-space:pre-wrap; color:#eee;">
+  {{ plainText }}
+</pre>
 
     <h3 style="margin-top: 12px">HTML Preview</h3>
     <div style="border: 1px solid #ddd; padding: 12px" v-html="html"></div>
